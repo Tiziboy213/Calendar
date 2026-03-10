@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Week in Lille 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0d0b;
+    --surface: #1a1612;
+    --card: #201c17;
+    --border: rgba(200,169,110,0.15);
+    --gold: #c8a96e;
+    --gold-dim: rgba(200,169,110,0.4);
+    --rose: #c97b6e;
+    --rose-dim: rgba(201,123,110,0.25);
+    --sage: #7a9b7a;
+    --cream: #f0e6d3;
+    --muted: #8a7a6a;
+    --text: #e8ddd0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.6;
+  }
+
+  /* ---- HEADER ---- */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 16px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+
+  .hero-title span { color: var(--gold); }
+
+  .hero-dates {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 14px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-pl {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: var(--rose);
+    margin-top: 10px;
+    opacity: 0.85;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 30px auto 0;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  /* ---- DAYS GRID ---- */
+  .days-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 24px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .day-card:hover { border-color: var(--gold-dim); }
+
+  .day-card:nth-child(1) { animation-delay: 0.1s; }
+  .day-card:nth-child(2) { animation-delay: 0.18s; }
+  .day-card:nth-child(3) { animation-delay: 0.26s; }
+  .day-card:nth-child(4) { animation-delay: 0.34s; }
+  .day-card:nth-child(5) { animation-delay: 0.42s; }
+  .day-card:nth-child(6) { animation-delay: 0.5s; }
+  .day-card:nth-child(7) { animation-delay: 0.58s; }
+  .day-card:nth-child(8) { animation-delay: 0.66s; }
+
+  /* Day header bar */
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .day-header:hover { background: rgba(200,169,110,0.04); }
+  .day-card.open .day-header { border-color: var(--border); }
+
+  .day-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .day-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .day-info {}
+
+  .day-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-style: italic;
+    color: var(--cream);
+    font-weight: 300;
+  }
+
+  .day-vibe {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .vibe-pill {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .vibe-arrival    { color: var(--sage); border-color: rgba(122,155,122,0.4); background: rgba(122,155,122,0.08); }
+  .vibe-explore    { color: var(--gold); border-color: var(--gold-dim); background: rgba(200,169,110,0.07); }
+  .vibe-romantic   { color: var(--rose); border-color: rgba(201,123,110,0.4); background: rgba(201,123,110,0.08); }
+  .vibe-cuddle     { color: #b8a9c9; border-color: rgba(184,169,201,0.4); background: rgba(184,169,201,0.08); }
+  .vibe-adventure  { color: #9dcfb8; border-color: rgba(157,207,184,0.4); background: rgba(157,207,184,0.08); }
+  .vibe-chill      { color: #c4b08a; border-color: rgba(196,176,138,0.4); background: rgba(196,176,138,0.08); }
+  .vibe-farewell   { color: var(--rose); border-color: rgba(201,123,110,0.4); background: rgba(201,123,110,0.08); }
+
+  .chevron {
+    color: var(--muted);
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+  }
+  .day-card.open .chevron { transform: rotate(180deg); color: var(--gold); }
+
+  /* Day body */
+  .day-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .day-card.open .day-body { max-height: 1200px; }
+
+  .day-content {
+    padding: 28px 28px 32px;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold-dim), rgba(200,169,110,0.05));
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 20px;
+    position: relative;
+  }
+
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-dot {
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    position: relative;
+    z-index: 1;
+    margin-top: 1px;
+  }
+
+  .tl-text {}
+
+  .tl-time {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 3px;
+  }
+
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .tl-desc {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .tl-pl {
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.85rem;
+    color: var(--rose);
+    opacity: 0.75;
+    margin-top: 3px;
+  }
+
+  /* Edit mode */
+  .edit-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 16px;
+    color: var(--muted);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .edit-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+  /* Edit panel */
+  .edit-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  .edit-panel.show { display: block; }
+
+  .edit-panel h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .edit-row { margin-bottom: 12px; }
+
+  .edit-row label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .edit-row input,
+  .edit-row textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .edit-row input:focus,
+  .edit-row textarea:focus { border-color: var(--gold-dim); }
+
+  .edit-row textarea { resize: vertical; min-height: 70px; }
+
+  .save-btn {
+    background: rgba(200,169,110,0.12);
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    padding: 9px 20px;
+    color: var(--gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .save-btn:hover { background: rgba(200,169,110,0.2); }
+
+  /* Big cuddle card */
+  .cuddle-banner {
+    text-align: center;
+    padding: 20px 0 10px;
+  }
+
+  .cuddle-big {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .cuddle-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    color: #b8a9c9;
+  }
+
+  .cuddle-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Bottom quote */
+  .bottom-quote {
+    text-align: center;
+    padding: 40px 20px 80px;
+  }
+
+  .bottom-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .bottom-quote .pl {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--rose);
+    margin-top: 10px;
+    display: block;
+    opacity: 0.75;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 20px 40px; }
+    .day-header { padding: 16px 18px; }
+    .day-content { padding: 20px 18px 24px; }
+    .day-number { font-size: 1.9rem; }
+    .vibe-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">April 2026 · Lille, France</p>
+  <h1 class="hero-title">Our <span>Week</span></h1>
+  <p class="hero-dates">Wednesday 1st — Wednesday 8th</p>
+  <p class="hero-pl">osiem dni razem 🌿</p>
+  <div class="hero-line"></div>
+</div>
+
+<div class="days-wrapper" id="daysWrapper">
+
+  <!-- DAY 1 -->
+  <div class="day-card" id="day-1">
+    <div class="day-header" onclick="toggleDay('day-1')">
+      <div class="day-left">
+        <div class="day-number">01</div>
+        <div class="day-info">
+          <p class="day-label">Wednesday · April 1st</p>
+          <p class="day-title" id="title-day-1">Your Arrival ✈️</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-arrival">Arrival</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="timeline" id="tl-day-1">
+          <div class="tl-item">
+            <div class="tl-dot">☕</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Café by the station or near it</p>
+              <p class="tl-desc">I'll pick you up from Lille-Europe and we'll walk straight to a cofé. First coffee together must be special after such a long time</p>
+              <p class="tl-pl">— nareszcie cię widzę</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🏠</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Back to the apartment</p>
+              <p class="tl-desc">We drop ours bag at the place around 2 PM, we'll discover arround.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🛒</div>
+            <div class="tl-text">
+              <p class="tl-time">Evening</p>
+              <p class="tl-title">Grocery run at the mall</p>
+              <p class="tl-desc">We head to the shopping centre nearby, we do browse a bit, then pick up everything we need to cook together. You will have the menus later on</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🍳</div>
+            <div class="tl-text">
+              <p class="tl-time">Night</p>
+              <p class="tl-title">Cook together, eat together</p>
+              <p class="tl-desc">Our first home-cooked meal together, music on, this is the kind of evening we'll both remember cause it might be such a mess</p>
+              <p class="tl-pl">— smacznego kochanie —</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card" id="day-2">
+    <div class="day-header" onclick="toggleDay('day-2')">
+      <div class="day-left">
+        <div class="day-number">02</div>
+        <div class="day-info">
+          <p class="day-label">Thursday · April 2nd</p>
+          <p class="day-title" id="title-day-2">Explore the old town / Vieux-Lille 🗺️</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-explore">Explore</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="timeline" id="tl-day-2">
+          <div class="tl-item">
+            <div class="tl-dot">🥐</div>
+            <div class="tl-text">
+              <p class="tl-time">Morning</p>
+              <p class="tl-title">Slow breakfast at home</p>
+              <p class="tl-desc">No alarm needed, we do wake up whenever we want, make coffee, get croissants and plenty French pastries.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🏛️</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Vieux-Lille walk</p>
+              <p class="tl-desc">We walk through the cobblestone streets of the old town, you might fall in love with this city but not as much i am in love with you.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🧇</div>
+            <div class="tl-text">
+              <p class="tl-time">Late afternoon</p>
+              <p class="tl-title">Waffle stop</p>
+              <p class="tl-desc">We grab a warm Belgian waffle from one of the street spots, walk and eat, sounds very perfect.</p>
+              <p class="tl-pl">— słodkie jak ty —</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🎬</div>
+            <div class="tl-text">
+              <p class="tl-time">Evening</p>
+              <p class="tl-title">Movie night in</p>
+              <p class="tl-desc">We pick a movie that we both want to watch and hop in a cinema. pop corn and everything that goes together</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card" id="day-3">
+    <div class="day-header" onclick="toggleDay('day-3')">
+      <div class="day-left">
+        <div class="day-number">03</div>
+        <div class="day-info">
+          <p class="day-label">Friday · April 3rd</p>
+          <p class="day-title" id="title-day-3">Cuddle day 🌙</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-cuddle">Cuddle Day</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="cuddle-banner">
+          <div class="cuddle-big">🫶</div>
+          <p class="cuddle-text">Nowhere to be. Just you two.</p>
+          <p class="cuddle-sub">Phones down, blankets up, cuddles and me bullying you </p>
+        </div>
+        <div class="timeline" style="margin-top:24px" id="tl-day-3">
+          <div class="tl-item">
+            <div class="tl-dot">😴</div>
+            <div class="tl-text">
+              <p class="tl-time">All morning</p>
+              <p class="tl-title">Stay in bed as long as possible</p>
+              <p class="tl-desc">No plans, no guilt. We talk, laugh, nap, hold each other.</p>
+              <p class="tl-pl">— zostań ze mną trochę dłużej —</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🍜</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Order in, eat in pyjamas</p>
+              <p class="tl-desc">We pick our favourite cuisine. We eat on the couch or in bed, zero effort and the maximum of comfort.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🎵</div>
+            <div class="tl-text">
+              <p class="tl-time">Evening</p>
+              <p class="tl-title">Play music, talk about everything</p>
+              <p class="tl-desc">The kind of conversations that only happen at night when i kiss you endlessly. We put on a playlist and just stay in own our little world.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card" id="day-4">
+    <div class="day-header" onclick="toggleDay('day-4')">
+      <div class="day-left">
+        <div class="day-number">04</div>
+        <div class="day-info">
+          <p class="day-label">Saturday · April 4th</p>
+          <p class="day-title" id="title-day-4">Date night 🕯️</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-romantic">Romantic</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="timeline" id="tl-day-4">
+          <div class="tl-item">
+            <div class="tl-dot">🌅</div>
+            <div class="tl-text">
+              <p class="tl-time">Morning</p>
+              <p class="tl-title">Morning walk along the canal</p>
+              <p class="tl-desc">Early morning light, coffee to go, we do walk by the water, hold hands.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🛍️</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Do shops together</p>
+              <p class="tl-desc">No pressure to buy anything, we just browse and if we find a little thing you like, grab it to remember the trip.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🕯️</div>
+            <div class="tl-text">
+              <p class="tl-time">Evening</p>
+              <p class="tl-title">Proper dinner out</p>
+              <p class="tl-desc">I'll book a nice restaurant in Vieux-Lille. We get dressed up. I know you will be the most beautifful person in the room because you always are.</p>
+              <p class="tl-pl">— wyglądasz niesamowicie —</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🌙</div>
+            <div class="tl-text">
+              <p class="tl-time">Late night</p>
+              <p class="tl-title">Night walk home</p>
+              <p class="tl-desc">We walk back home slowly. Lille at night is so beautiful.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card" id="day-5">
+    <div class="day-header" onclick="toggleDay('day-5')">
+      <div class="day-left">
+        <div class="day-number">05</div>
+        <div class="day-info">
+          <p class="day-label">Sunday · April 5th</p>
+          <p class="day-title" id="title-day-5">Day trip to Brussels 🚄</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-adventure">Adventure</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="timeline" id="tl-day-5">
+          <div class="tl-item">
+            <div class="tl-dot">🚄</div>
+            <div class="tl-text">
+              <p class="tl-time">Morning</p>
+              <p class="tl-title">Train to Brussels</p>
+              <p class="tl-desc">Lille to Brussels-Midi, it is so exciting and a little spontaneous, i will take care of the tickets the day before.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🍫</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Grand Place + chocolate shops</p>
+              <p class="tl-desc">We will walk at the Grand Place, grab Belgian chocolate, try an actual proper waffle. And we can take as many photos as you want</p>
+              <p class="tl-pl">— czekolada dla mojej słodkiej —</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🍺</div>
+            <div class="tl-text">
+              <p class="tl-time">Late afternoon</p>
+              <p class="tl-title">Cosy café</p>
+              <p class="tl-desc">We find a little café off the main squares, we sit down, rest and talk.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🚄</div>
+            <div class="tl-text">
+              <p class="tl-time">Evening</p>
+              <p class="tl-title">Back to Lille, tired and happy</p>
+              <p class="tl-desc">We take the train back, grab takeaway on the way home, it will be such a full day and with plenty good memories.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card" id="day-6">
+    <div class="day-header" onclick="toggleDay('day-6')">
+      <div class="day-left">
+        <div class="day-number">06</div>
+        <div class="day-info">
+          <p class="day-label">Monday · April 6th</p>
+          <p class="day-title" id="title-day-6">Soft day 🌿</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-chill">Chill</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="timeline" id="tl-day-6">
+          <div class="tl-item">
+            <div class="tl-dot">☕</div>
+            <div class="tl-text">
+              <p class="tl-time">Morning</p>
+              <p class="tl-title">Morning coffee ritual</p>
+              <p class="tl-desc">We make coffee or hot chocolate for you together, take our time and do absolutely nothing important.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🎨</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Visit the Palais des Beaux-Arts</p>
+              <p class="tl-desc">One of the best fine arts museums in France in my opinion, i did it once as as kid and it's right here in Lille.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🍵</div>
+            <div class="tl-text">
+              <p class="tl-time">Late afternoon</p>
+              <p class="tl-title">Tea and pastries in an arab salon de thé </p>
+              <p class="tl-desc">We find a cosy tea room, sit for a long time. Not sure i'll have a discount here again</p>
+              <p class="tl-pl">— czas z tobą nigdy się nie skończy za szybko —</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🛁</div>
+            <div class="tl-text">
+              <p class="tl-time">Evening</p>
+              <p class="tl-title">Cosy night in</p>
+              <p class="tl-desc">We cook something together again or keep it simple and order sommeething, candles on and good music.</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card" id="day-7">
+    <div class="day-header" onclick="toggleDay('day-7')">
+      <div class="day-left">
+        <div class="day-number">07</div>
+        <div class="day-info">
+          <p class="day-label">Tuesday · April 7th</p>
+          <p class="day-title" id="title-day-7">Our last full day 🌸</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-romantic">Romantic</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="timeline" id="tl-day-7">
+          <div class="tl-item">
+            <div class="tl-dot">🌅</div>
+            <div class="tl-text">
+              <p class="tl-time">Morning</p>
+              <p class="tl-title">Second cuddle day, our last chance</p>
+              <p class="tl-desc">We stay in as long as we want, it's sadly our last full one together.</p>
+              <p class="tl-pl">— nie chcę żebyś wyjeżdżała —</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">📸</div>
+            <div class="tl-text">
+              <p class="tl-time">Afternoon</p>
+              <p class="tl-title">Visit Euralille</p>
+              <p class="tl-desc">Walk through one of our biggest mall, plenty cool shop to visit too.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🎁</div>
+            <div class="tl-text">
+              <p class="tl-time">Late afternoon</p>
+              <p class="tl-title">Something small for you to take home from Euralille</p>
+              <p class="tl-desc">A little thing from Lille like a postcard, a candle or something from a shop we visited, just something that says I thought of you</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🍷</div>
+            <div class="tl-text">
+              <p class="tl-time">Evening</p>
+              <p class="tl-title">Final dinner and we have to make it special</p>
+              <p class="tl-desc">We cook together one last time or i can book somewhere special, Good food and long conversation</p>
+              <p class="tl-pl">— kocham cię, zawsze —</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-card" id="day-8">
+    <div class="day-header" onclick="toggleDay('day-8')">
+      <div class="day-left">
+        <div class="day-number">08</div>
+        <div class="day-info">
+          <p class="day-label">Wednesday · April 8th</p>
+          <p class="day-title" id="title-day-8">You leave 💌</p>
+        </div>
+      </div>
+      <div class="day-vibe">
+        <span class="vibe-pill vibe-farewell">Farewell</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div class="timeline" id="tl-day-8">
+          <div class="tl-item">
+            <div class="tl-dot">🌄</div>
+            <div class="tl-text">
+              <p class="tl-time">Morning</p>
+              <p class="tl-title">Slow, slow morning</p>
+              <p class="tl-desc">I make your favourite breakfast. We don't talk about you leaving. We just stay present. I want this morning to last as long as possible.</p>
+              <p class="tl-pl">— jeszcze pięć minut —</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">☕</div>
+            <div class="tl-text">
+              <p class="tl-time">Late morning</p>
+              <p class="tl-title">Last coffee together</p>
+              <p class="tl-desc">An other coffee by the station, or wherever feels right, we will close the trip the same way it opened, with a coffee and each other.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🚂</div>
+            <div class="tl-text">
+              <p class="tl-time">Departure</p>
+              <p class="tl-title">I walk you to Lille-Europe</p>
+              <p class="tl-desc">I hold your hand the whole way, i don't let go until I have to, and I'll already be counting the days until I see you again.</p>
+              <p class="tl-pl">— do zobaczenia, moja miłość —</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-quote">
+  <p>"Eight days isn't enough, but it's a start."</p>
+  <span class="pl">tęsknię za tobą już teraz 🌿</span>
+</div>
+
+<script>
+  function toggleDay(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  function toggleEdit(id) {
+    const panel = document.getElementById('edit-' + id);
+    panel.classList.toggle('show');
+    if (panel.classList.contains('show')) {
+      const currentTitle = document.getElementById('title-' + id).textContent;
+      document.getElementById('etitle-' + id).value = currentTitle;
+    }
+  }
+
+  function saveEdit(id) {
+    const newTitle = document.getElementById('etitle-' + id).value.trim();
+    const notes = document.getElementById('enotes-' + id).value.trim();
+
+    if (newTitle) {
+      document.getElementById('title-' + id).textContent = newTitle;
+    }
+
+    if (notes) {
+      const tl = document.getElementById('tl-' + id);
+      const noteItem = document.createElement('div');
+      noteItem.className = 'tl-item';
+      noteItem.style.opacity = '0';
+      noteItem.style.transition = 'opacity 0.4s ease';
+      noteItem.innerHTML = `
+        <div class="tl-dot" style="border-color:rgba(201,123,110,0.5);color:var(--rose)">✎</div>
+        <div class="tl-text">
+          <p class="tl-time">Your note</p>
+          <p class="tl-title" style="color:var(--rose);font-style:normal">Custom addition</p>
+          <p class="tl-desc">${notes}</p>
+        </div>
+      `;
+      tl.appendChild(noteItem);
+      requestAnimationFrame(() => noteItem.style.opacity = '1');
+      document.getElementById('enotes-' + id).value = '';
+    }
+
+    document.getElementById('edit-' + id).classList.remove('show');
+  }
+
+  // Open day 1 by default
+  toggleDay('day-1');
+</script>
+</body>
+</html>
